@@ -211,8 +211,9 @@ async function alInstante(texto){
 
 // onParcial(texto): la respuesta mientras se escribe (streaming).
 export async function conversar(texto, modelo, { voz = false, imagen = null, onParcial = null } = {}){
-  if (!(await tieneClave())){
-    if (imagen) return { respuesta:"Para mirar fotos necesito una clave de IA. Ponla gratis en Ajustes (la de Gemini).", hechos:[] };
+  const sinRed = !navigator.onLine;   // sin wifi/datos: ni lo intenta, para no colgarse esperando la red
+  if (!(await tieneClave()) || sinRed){
+    if (imagen) return { respuesta: sinRed ? "Sin internet no puedo mirar fotos; en cuanto tengas señal, mándamela de nuevo." : "Para mirar fotos necesito una clave de IA. Ponla gratis en Ajustes (la de Gemini).", hechos:[] };
     return sinIA(texto);
   }
   if (!imagen){ const r = await alInstante(texto); if (r) return r; }

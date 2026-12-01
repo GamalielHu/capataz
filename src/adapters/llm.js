@@ -30,7 +30,7 @@ async function pedir(clave, pedido, armado){
   let estado, datos;
   try {
     if (plataforma === "android"){
-      const r = await CapacitorHttp.request({ url, method:"POST", headers, data:body, connectTimeout:30000, readTimeout:90000 });
+      const r = await CapacitorHttp.request({ url, method:"POST", headers, data:body, connectTimeout:8000, readTimeout:90000 });
       estado = r.status; datos = typeof r.data === "string" ? JSON.parse(r.data) : r.data;
     } else {
       const r = await fetch(url, { method:"POST", headers, body:JSON.stringify(body) });
